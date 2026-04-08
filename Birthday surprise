@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+.page { display: none; padding: 40px; }
+.active { display: block; }
+button {
+  padding: 12px 20px;
+  margin-top: 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: pink;
+}
+.box {
+  display: inline-block;
+  width: 80px;
+  height: 80px;
+  background: gold;
+  margin: 10px;
+  line-height: 80px;
+  font-size: 24px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Tap here 🎁</h1>
+  <button onclick="nextPage(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>🎂 Birthday Cake</h1>
+  <p>Tap to blow candles 🕯️</p>
+  <button onclick="blow()">Blow</button>
+  <h2 id="cakeMsg"></h2>
+  <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>💌 A Letter</h1>
+  <button onclick="openLetter()">Open</button>
+  <p id="letterText"></p>
+  <button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>🎁 Choose a Gift</h1>
+  <div class="box" onclick="reveal(this)">?</div>
+  <div class="box" onclick="reveal(this)">?</div>
+  <div class="box" onclick="reveal(this)">?</div>
+  <div class="box" onclick="reveal(this)">?</div>
+  <button onclick="nextPage(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>🎉 HAPPY BIRTHDAY BRO 🎉</h1>
+  <p>Enjoy your special day full of fun 🥳</p>
+</div>
+
+<script>
+function nextPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + page).classList.add('active');
+}
+
+function blow() {
+  document.getElementById("cakeMsg").innerText = "🎉 Happy Birthday 🎉";
+}
+
+function openLetter() {
+  document.getElementById("letterText").innerText =
+    "You are amazing, funny, and always make me smile 😄 Happy Birthday!";
+}
+
+function reveal(box) {
+  box.innerText = "🎁";
+}
+</script>
+
+</body>
+</html>
